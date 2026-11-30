@@ -1,0 +1,16 @@
+[build]
+  command = "npm ci && npm test && npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "interest-cohort=()"
+    Content-Security-Policy = "default-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.sibforms.com https://*.brevo.com; form-action 'self' https://*.sibforms.com; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

@@ -1,0 +1,20 @@
+{
+  "name": "deductible-check-2027",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "python3 -I scripts/transform_regions.py data/raw/praemienregionen-2027.xlsx public/data/postcodes.json && python3 -I scripts/parse_premium_pdf.py data/raw/gesamtbericht_ch-2027.pdf data/premiums_2027.csv && python3 -I scripts/build_canton_json.py data/premiums_2027.csv public/data/premiums"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free check: would a higher Swiss health insurance deductible save you money in 2027? Uses official FOPH premium data. Runs in your browser." />
+    <title>Should I raise my deductible before 31 December? · Switzerland 2027</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="wrap">
+      <h1>Should I raise my deductible before 31&nbsp;December?</h1>
+      <p class="lead">Compare the deductible levels of <strong>your current insurer and product</strong> for 2027, using official FOPH premium data. Everything is calculated in your browser.</p>
+      <p class="disclaimer" role="note">General information only, not insurance advice. Premiums from the official FOPH (BAG) premium data for 2027. We do not recommend or compare insurers.</p>
+    </header>
+
+    <main class="wrap">
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>1. Where you live</legend>
+          <label>Postcode <input id="plz" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" required /></label>
+          <label id="placeWrap" hidden>Municipality <select id="place"></select></label>
+          <p id="placeInfo" class="hint"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. About you in 2027</legend>
+          <label>Age group
+            <select id="age">
+              <option value="AKL-ERW">Adult (26 or older)</option>
+              <option value="AKL-JUG">Young adult (19 to 25)</option>
+              <option value="AKL-KIN">Child (0 to 18)</option>
+            </select>
+          </label>
+          <label>Accident cover in your basic insurance
+            <select id="accident">
+              <option value="0">No (you have accident cover through your employer)</option>
+              <option value="1">Yes</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Your current insurance for 2027</legend>
+          <label>Insurer <select id="insurer" disabled><option value="">Enter your postcode first</option></select></label>
+          <label>Product / model <select id="product" disabled></select></label>
+          <label>Current deductible (CHF) <select id="current" disabled></select></label>
+          <p class="hint">Check your 2027 policy letter if unsure. The list only shows what the FOPH data contains for your region and age group.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Your expected medical bills in 2027</legend>
+          <p class="hint">Covered costs before your insurer pays (doctor, hospital, medicines…). This number never leaves your device.</p>
+          <div class="tabs" role="radiogroup">
+            <label><input type="radio" name="mode" value="direct" checked /> I have an estimate</label>
+            <label><input type="radio" name="mode" value="history" /> My last 2–3 years were roughly…</label>
+          </div>
+          <div id="directWrap"><label>Expected costs (CHF/year) <input id="costs" type="number" min="0" step="100" inputmode="numeric" value="500" /></label></div>
+          <div id="historyWrap" hidden>
+            <label>2024 (CHF) <input class="hist" type="number" min="0" step="100" inputmode="numeric" /></label>
+            <label>2025 (CHF) <input class="hist" type="number" min="0" step="100" inputmode="numeric" /></label>
+            <label>2026 so far (CHF) <input class="hist" type="number" min="0" step="100" inputmode="numeric" /></label>
+            <p class="hint">We use the simple average. Your insurer's yearly statement (Leistungsabrechnung / décompte) shows these totals.</p>
+          </div>
+        </fieldset>
+      </form>
+
+      <section id="result" aria-live="polite"></section>
+
+      <section class="rules">
+        <h2>The rules for 2027</h2>
+        <ul>
+          <li><strong>Raising</strong> your deductible for 2027: tell your insurer by <strong>31 December 2026</strong>. Many insurer apps and customer portals let you do this online.</li>
+          <li><strong>Lowering</strong> your deductible needs notice by 30 November, so it is too late for 2027.</li>
+          <li><strong>The risk:</strong> with a higher deductible you pay more yourself if you get ill or have an accident. In a bad year you pay the whole deductible plus 10% of further costs (up to CHF 700 for adults, CHF 350 for children). Make sure you could pay that amount.</li>
+          <li>Not included: the hospital contribution of CHF 15 per day (the same for every deductible), and the higher 40% co-payment on some medicines.</li>
+        </ul>
+      </section>
+
+      <section class="waitlist" id="waitlist">
+        <h2>New to Switzerland? (optional)</h2>
+        <p>We are preparing a service for newcomers to Swiss health insurance, launching in 2027. Leave your email if you want to hear when it starts. This is separate from the calculator: none of your answers above are sent.</p>
+        <form id="wl" novalidate>
+          <label>Email <input id="wlEmail" type="email" autocomplete="email" required /></label>
+          <label class="check"><input id="wlConsent" type="checkbox" required />I agree to receive emails about the launch. I can unsubscribe at any time. See the <a href="#privacy">privacy notice</a>.</label>
+          <button type="submit">Join the waitlist</button>
+          <p id="wlMsg" class="hint" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="wrap" id="privacy">
+      <h2>Privacy</h2>
+      <p>The calculator runs entirely in your browser. Your postcode, age group, insurer and expected medical costs are not sent to us or stored. The page only downloads the public premium file for your canton. No tracking cookies.</p>
+      <p>If you join the waitlist, we store only your email address and the time of your consent with our email provider (hosted in Switzerland/EU), use it only to tell you about the launch, and delete it when you unsubscribe. A confirmation email is sent first (double opt-in).</p>
+      <p>Sources: <a href="https://opendata.swiss/en/dataset/health-insurance-premiums">FOPH premium data 2027</a> · <a href="https://www.priminfo.admin.ch/de/downloads/aktuell">FOPH premium regions 2027</a> · <a href="https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte">FOPH cost-sharing rules</a>. Check any premium on <a href="https://www.priminfo.admin.ch/">priminfo.admin.ch</a>.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
