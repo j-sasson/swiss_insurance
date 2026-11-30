@@ -18,7 +18,7 @@ describe('regression vs published data', () => {
       expect(hit[0][9]).toBe(f.pdf_monthly_premium);
     });
     it.skipIf(f.priminfo_monthly_premium === null)(`matches priminfo.admin.ch: ${label}`, () => {
-      expect(Math.abs(f.pdf_monthly_premium - (f.priminfo_monthly_premium as number))).toBeLessThanOrEqual(0.05 + 1e-9);
+      expect(Math.abs(f.pdf_monthly_premium - Number(f.priminfo_monthly_premium))).toBeLessThanOrEqual(0.05 + 1e-9);
     });
   }
 });
